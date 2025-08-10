@@ -1,0 +1,38 @@
+<!-- Bookmark Manager (Mini Chrome Extension Clone) -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Manager</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="main">
+      <div class="container">
+        <h2>📑 Bookmark Manager</h2>
+
+        <form id="bookmarkForm">
+          <input type="text" id="title" placeholder="Website Name" />
+          <input
+            type="url"
+            id="url"
+            placeholder="Website URL (https://...)"
+            required
+          />
+          <button type="submit">Add Bookmark</button>
+        </form>
+
+        <input type="text" id="search" placeholder="Search bookmarks..." />
+      </div>
+      <ul id="bookmarkList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
