@@ -41,8 +41,10 @@ function showBookmark(bm) {
 
   let siteLink = document.createElement("a");
   siteLink.href = bm.url;
-  siteLink.textContent = bm.url;
+  siteLink.textContent = bm.name;
   siteLink.target = "_blank";
+  siteLink.style.textDecoration = "none"; // underline hatao agar chaho
+  siteLink.style.color = "blue"; // clickable link ka color
 
   //   del buttton=>
   let delBtn = document.createElement("i");
@@ -60,7 +62,7 @@ function showBookmark(bm) {
   });
 
   li.appendChild(delBtn);
-  li.appendChild(siteName);
+//   li.appendChild(siteName);
   li.appendChild(siteLink);
   list.appendChild(li);
 }
