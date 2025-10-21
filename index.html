@@ -1,36 +1,134 @@
-<!-- Bookmark Manager (Mini Chrome Extension Clone) -->
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bookmark Manager</title>
-    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
       rel="stylesheet"
     />
   </head>
-  <body>
-    <div id="main">
-      <div class="container">
-        <h2>📑 Bookmark Manager</h2>
-
-        <form id="bookmarkForm">
-          <input type="text" id="title" placeholder="Website Name" />
-          <input
-            type="url"
-            id="url"
-            placeholder="Website URL (https://...)"
-            required
-          />
-          <button type="submit">Add Bookmark</button>
+  <body class="bg-gray-100">
+    <div class="container mx-auto max-w-6xl p-4 lg:p-8">
+      <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+        <h2 class="text-3xl font-bold text-center text-blue-600 mb-6">
+          📑 Bookmark Manager
+        </h2>
+        <form id="bookmarkForm" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div class="md:col-span-2">
+            <label for="title" class="block text-sm font-medium text-gray-700"
+              >Website Name</label
+            >
+            <input
+              type="text"
+              id="title"
+              placeholder="e.g., Google"
+              class="mt-1 w-full p-2.5 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+              required
+            />
+          </div>
+          <div class="md:col-span-2">
+            <label for="url" class="block text-sm font-medium text-gray-700"
+              >Website URL</label
+            >
+            <input
+              type="url"
+              id="url"
+              placeholder="e.g., https://google.com"
+              class="mt-1 w-full p-2.5 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+              required
+            />
+          </div>
+          <div class="md:col-span-1 flex items-end">
+            <button
+              type="submit"
+              class="w-full mt-1 bg-blue-600 text-white p-2.5 rounded-md font-semibold shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+            >
+              <i class="ri-add-line align-middle"></i> Add
+            </button>
+          </div>
         </form>
-
-        <input type="text" id="search" placeholder="Search bookmarks..." />
       </div>
-      <ul id="bookmarkList"></ul>
+
+      <div>
+        <h3 class="text-2xl font-semibold mb-4 text-gray-800">My Bookmarks</h3>
+        <input
+          type="text"
+          id="search"
+          placeholder="Search bookmarks by name..."
+          class="w-full p-3 mb-6 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+        />
+
+        <div
+          id="emptyState"
+          class="hidden bg-white p-10 rounded-lg shadow-md text-center text-gray-500"
+        >
+          <i class="ri-bookmark-3-line text-6xl"></i>
+          <p class="mt-4 text-xl font-semibold">No bookmarks found.</p>
+          <p>Add a new bookmark using the form above!</p>
+        </div>
+
+        <ul
+          id="bookmarkList"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          </ul>
+      </div>
+    </div>
+
+    <div
+      id="editModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden"
+    >
+      <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6">
+        <h3 class="text-2xl font-semibold mb-4">Edit Bookmark</h3>
+        <form id="editForm">
+          <input type="hidden" id="editId" />
+          <div class="mb-4">
+            <label
+              for="editTitle"
+              class="block text-sm font-medium text-gray-700"
+              >Website Name</label
+            >
+            <input
+              type="text"
+              id="editTitle"
+              class="mt-1 w-full p-2.5 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+              required
+            />
+          </div>
+          <div class="mb-6">
+            <label
+              for="editUrl"
+              class="block text-sm font-medium text-gray-700"
+              >Website URL</label
+            >
+            <input
+              type="url"
+              id="editUrl"
+              class="mt-1 w-full p-2.5 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+              required
+            />
+          </div>
+          <div class="flex justify-end gap-4">
+            <button
+              type="button"
+              id="cancelEdit"
+              class="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
+            >
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <script src="script.js"></script>
